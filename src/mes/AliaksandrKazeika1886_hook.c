@@ -3,29 +3,38 @@
 #include <ctype.h>
 #include "common.h"
 
-// Прототип ассемблерной функции
-int AliaksandrKazeika1886_string_test(char *p); 
 
-void AliaksandrKazeika1886_StringTest(int action)
+int AliaksandrKazeika1886_a2(int num, int wait); 
+
+
+void _AliaksandrKazeika1886_Assignment2(int action)
 {
   if(action==CMD_SHORT_HELP) return;
   if(action==CMD_LONG_HELP) {
-    printf("String Test\n\n"
-	   "This command tests new string function by AliaksandrKazeika1886\n"
+    printf("Assignment 2\n\n"
+	   "This command triggers assignment 2 by AliaksandrKazeika1886\n"
 	   );
     return;
   }
-  int fetch_status;
-  char *destptr;
   
-  fetch_status = fetch_string_arg(&destptr);
-  if (fetch_status) {
-    // Дефолтная логика, если аргумент пустой
-    return;
+  uint32_t count_input;
+  uint32_t delay_input;
+  int fetch_status;
+  
+ 
+  fetch_status = fetch_uint32_arg(&count_input);
+  if(fetch_status) {
+    count_input = 5;
   }
   
-  printf("string_test returned: %d\n", AliaksandrKazeika1886_string_test(destptr) );
+  fetch_status = fetch_uint32_arg(&delay_input);
+  if(fetch_status) {
+    delay_input = 0xFFFFEF; // Default delay value
+  }
+  
+
+  printf("AliaksandrKazeika1886_a2 returned: %d\n", AliaksandrKazeika1886_a2(count_input, delay_input));
 }
 
-// ВНИМАНИЕ: Здесь в конце макроса НЕ должно быть точки с запятой!
-ADD_CMD("AliaksandrKazeika1886_string", AliaksandrKazeika1886_StringTest, "Test the new string function")
+
+ADD_CMD("AliaksandrKazeika1886_a2", _AliaksandrKazeika1886_Assignment2, "Assignment 2")
