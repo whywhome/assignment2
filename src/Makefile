@@ -11,6 +11,9 @@ SRCS = main.c
 # ПОДКЛЮЧЕНИЕ ТВОИХ ФАЙЛОВ LAB 5
 SRCS += mes/AliaksandrKazeika1886_hook.c mes/AliaksandrKazeika1886_asm.s
 
+# ПОДКЛЮЧЕНИЕ ТВОИХ ФАЙЛОВ ASSIGNMENT 4
+SRCS += mes/AliaksandrKazeika1886_hook_a4.c mes/AliaksandrKazeika1886_asm_a4.s
+
 # C to assembly language templates
 SRCS += mycode.s mytest.c
 
